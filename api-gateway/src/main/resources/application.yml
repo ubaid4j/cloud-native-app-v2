@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      client:
+        provider:
+          oidc:
+            issuer-uri: http://localhost:9080/realms/jhipster
+        registration:
+          oidc:
+            client-id: web_app
+            client-secret: web_app
+            scope:
+              - openid
+              - profile
+              - email
+              - offline_access
+logging:
+  level:
+    root: info
+    org.springframework.security: trace
+    javax.management.remote: off
+    sun.rmi: off
