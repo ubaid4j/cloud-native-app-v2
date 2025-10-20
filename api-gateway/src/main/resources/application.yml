@@ -1,6 +1,17 @@
 spring:
   application:
     name: api-gateway
+  session:
+    mongodb:
+      collection-name: sessions
+  data:
+    mongodb:
+      host: localhost
+      port: 10200
+      password: admin
+      username: admin
+      authentication-database: admin
+      database: api-gateway
   security:
     oauth2:
       client:
@@ -16,6 +27,13 @@ spring:
               - profile
               - email
               - offline_access
+server:
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: API_GATEWAY_SESSION
+        same-site: lax
 logging:
   level:
     root: info
